@@ -1,0 +1,56 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Heart, Search, Bot } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/logo';
+import { useWishlist } from '@/context/wishlist-context';
+import { cn } from '@/lib/utils';
+
+export function Header() {
+  const pathname = usePathname();
+  const { wishlist } = useWishlist();
+
+  const navItems = [
+    { href: '/', label: 'Shop' },
+    { href: '/suggest', label: 'AI Suggester', icon: Bot },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 max-w-screen-2xl items-center">
+        <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Logo className="h-6 w-6 text-primary" />
+          <span className="font-bold font-headline text-xl">Yartify</span>
+        </Link>
+        <nav className="flex items-center gap-6 text-sm">
+          {navItems.map(item => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                'transition-colors hover:text-foreground/80',
+                pathname === item.href ? 'text-foreground' : 'text-foreground/60'
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/wishlist">
+              <Heart />
+              {wishlist.length > 0 && (
+                <Badge className="absolute top-1 right-1 h-5 w-5 justify-center p-0 text-xs" variant="destructive">{wishlist.length}</Badge>
+              )}
+              <span className="sr-only">Wishlist</span>
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
