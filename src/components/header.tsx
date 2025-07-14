@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Heart, Search, Bot } from 'lucide-react';
+import { Heart, Search, Bot, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
@@ -16,6 +16,7 @@ export function Header() {
   const navItems = [
     { href: '/', label: 'Shop' },
     { href: '/suggest', label: 'AI Suggester', icon: Bot },
+    { href: '/admin/add-product', label: 'Add Product', icon: PlusCircle },
   ];
 
   return (
@@ -31,10 +32,11 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                'transition-colors hover:text-foreground/80',
+                'transition-colors hover:text-foreground/80 flex items-center gap-2',
                 pathname === item.href ? 'text-foreground' : 'text-foreground/60'
               )}
             >
+              {item.icon && <item.icon className="h-4 w-4" />}
               {item.label}
             </Link>
           ))}
