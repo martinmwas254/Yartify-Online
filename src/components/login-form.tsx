@@ -38,12 +38,14 @@ export function LoginForm() {
   });
 
   function onSubmit(data: FormValues) {
-    // In a real app, you would validate credentials against a backend
+    // In a real app, you would validate credentials against a backend.
+    // For this mock, we'll derive a name from the email.
+    const name = data.email.split('@')[0].replace(/[^a-zA-Z0-9]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
     const mockUser = {
-        name: 'Jane Doe',
+        name: name,
         email: data.email,
-        initials: 'JD',
-        avatarUrl: 'https://placehold.co/100x100.png',
+        initials: name.split(' ').map(n => n[0]).join(''),
+        avatarUrl: `https://placehold.co/100x100.png?text=${name.split(' ').map(n => n[0]).join('')}`,
     };
     login(mockUser);
     toast({
