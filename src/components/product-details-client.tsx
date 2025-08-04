@@ -1,17 +1,20 @@
+
 'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Heart, Share2 } from 'lucide-react';
+import { Heart, Share2, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useWishlist } from '@/context/wishlist-context';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/context/cart-context';
 
 export default function ProductDetailsClient({ product }: { product: Product }) {
   const [selectedImage, setSelectedImage] = useState(product.images[0]);
   const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+  const { addToCart } = useCart();
   const { toast } = useToast();
   const isWishlisted = isInWishlist(product.id);
 
@@ -89,12 +92,18 @@ export default function ProductDetailsClient({ product }: { product: Product }) 
           </ul>
         </div>
         
-        <div className="mt-auto flex gap-4">
-          <Button size="lg" className="flex-1" onClick={handleWishlistToggle}>
+        <div className="mt-auto grid grid-cols-2 gap-4">
+          <Button size="lg" className="flex-1" onClick={() => addToCart(product)}>
+            <ShoppingCart className="mr-2 h-5 w-5" />
+            Add to Cart
+          </Button>
+          <Button size="lg" variant="outline" className="flex-1" onClick={handleWishlistToggle}>
             <Heart className="mr-2 h-5 w-5" />
             {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
           </Button>
-          <Button size="lg" variant="outline" onClick={handleShare}>
+        </div>
+        <div className="mt-4">
+           <Button size="lg" variant="outline" className="w-full" onClick={handleShare}>
             <Share2 className="mr-2 h-5 w-5" />
             Share
           </Button>

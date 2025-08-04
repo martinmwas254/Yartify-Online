@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Heart, Bot, PlusCircle, User, LogOut } from 'lucide-react';
+import { Heart, Bot, User, LogOut, ShoppingCart } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
@@ -18,11 +18,13 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/context/auth-context';
+import { useCart } from '@/context/cart-context';
 
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { wishlist } = useWishlist();
+  const { cart } = useCart();
   const { isAuthenticated, logout } = useAuth();
 
   const navItems = [
@@ -65,6 +67,16 @@ export function Header() {
                 <Badge className="absolute top-1 right-1 h-5 w-5 justify-center p-0 text-xs" variant="destructive">{wishlist.length}</Badge>
               )}
               <span className="sr-only">Wishlist</span>
+            </Link>
+          </Button>
+          
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/cart">
+              <ShoppingCart />
+              {cart.length > 0 && (
+                <Badge className="absolute top-1 right-1 h-5 w-5 justify-center p-0 text-xs" variant="destructive">{cart.length}</Badge>
+              )}
+              <span className="sr-only">Cart</span>
             </Link>
           </Button>
 

@@ -7,6 +7,7 @@ import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { WishlistProvider } from '@/context/wishlist-context';
 import { AuthProvider } from '@/context/auth-context';
+import { CartProvider } from '@/context/cart-context';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -40,12 +41,14 @@ export default function RootLayout({
       >
         <AuthProvider>
           <WishlistProvider>
-            <div className="relative flex min-h-dvh flex-col bg-background">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
-            <Toaster />
+            <CartProvider>
+              <div className="relative flex min-h-dvh flex-col bg-background">
+                <Header />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+              <Toaster />
+            </CartProvider>
           </WishlistProvider>
         </AuthProvider>
       </body>

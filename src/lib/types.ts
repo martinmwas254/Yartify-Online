@@ -14,3 +14,7 @@ export interface Product {
   collection?: string;
   data_ai_hint?: string;
 }
+
+export interface CartItem extends Product {
+    quantity: number;
+}
