@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/auth-context';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email address.' }),
@@ -27,6 +28,7 @@ type FormValues = z.infer<typeof formSchema>;
 export function LoginForm() {
   const { toast } = useToast();
   const router = useRouter();
+  const { login } = useAuth();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -36,10 +38,17 @@ export function LoginForm() {
   });
 
   function onSubmit(data: FormValues) {
-    console.log(data); // In a real app, you would handle authentication
+    // In a real app, you would validate credentials against a backend
+    const mockUser = {
+        name: 'Jane Doe',
+        email: data.email,
+        initials: 'JD',
+        avatarUrl: 'https://placehold.co/100x100.png',
+    };
+    login(mockUser);
     toast({
       title: 'Logged In!',
-      description: 'Welcome back! Redirecting you now... (Simulation)',
+      description: 'Welcome back! Redirecting you now...',
     });
     router.push('/profile');
   }

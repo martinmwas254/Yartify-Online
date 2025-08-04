@@ -23,6 +23,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
+import { User } from '@/context/auth-context';
 
 const profileSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -34,10 +35,7 @@ type ProfileFormValues = z.infer<typeof profileSchema>;
 interface EditProfileDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  user: {
-    name: string;
-    avatarUrl: string;
-  };
+  user: User;
   onUpdate: (data: ProfileFormValues) => void;
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,13 +8,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { EditProfileDialog } from '@/components/edit-profile-dialog';
 import { DeleteAccountDialog } from '@/components/delete-account-dialog';
-
-const initialUser = {
-  name: 'Jane Doe',
-  email: 'jane.doe@example.com',
-  initials: 'JD',
-  avatarUrl: 'https://placehold.co/100x100.png',
-};
+import { useAuth } from '@/context/auth-context';
+import { useRouter } from 'next/navigation';
 
 const mockOrders = [
   { id: 'YRN-00124', date: '2023-10-25', total: 78.5, status: 'Shipped' },
@@ -23,23 +18,38 @@ const mockOrders = [
 ];
 
 export default function ProfilePage() {
-  const [user, setUser] = useState(initialUser);
+  const { user, setUser, isAuthenticated } = useAuth();
+  const router = useRouter();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/login');
+    }
+  }, [isAuthenticated, router]);
+
   const handleProfileUpdate = (data: { name: string; avatarUrl: string }) => {
-    setUser(prevUser => ({
-      ...prevUser,
-      name: data.name,
-      avatarUrl: data.avatarUrl,
-      initials: data.name.split(' ').map(n => n[0]).join(''),
-    }));
+    if(user) {
+      setUser({
+        ...user,
+        name: data.name,
+        avatarUrl: data.avatarUrl,
+        initials: data.name.split(' ').map(n => n[0]).join(''),
+      });
+    }
   };
 
   const handleDeleteAccount = () => {
     console.log('Account deleted (simulation)');
-    // In a real app, you would redirect the user or update the UI accordingly
+    // In a real app, you would also call your backend to delete the user data
+    // and then call logout() from auth context.
   };
+  
+  if (!user) {
+    // Or a loading spinner
+    return null;
+  }
 
   return (
     <>

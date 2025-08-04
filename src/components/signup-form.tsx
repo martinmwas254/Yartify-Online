@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/auth-context';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -28,6 +29,7 @@ type FormValues = z.infer<typeof formSchema>;
 export function SignupForm() {
   const { toast } = useToast();
   const router = useRouter();
+  const { login } = useAuth();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -38,10 +40,17 @@ export function SignupForm() {
   });
 
   function onSubmit(data: FormValues) {
-    console.log(data); // In a real app, you would handle user creation
+    // In a real app, you would handle user creation
+    const newUser = {
+        name: data.name,
+        email: data.email,
+        initials: data.name.split(' ').map(n => n[0]).join(''),
+        avatarUrl: 'https://placehold.co/100x100.png',
+    };
+    login(newUser);
     toast({
       title: 'Account Created!',
-      description: 'Welcome to Yartify! Redirecting you now... (Simulation)',
+      description: 'Welcome to Yartify! Redirecting you now...',
     });
     router.push('/profile');
   }
