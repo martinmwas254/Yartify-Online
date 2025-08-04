@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email address.' }),
@@ -25,6 +26,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export function LoginForm() {
   const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -37,9 +39,9 @@ export function LoginForm() {
     console.log(data); // In a real app, you would handle authentication
     toast({
       title: 'Logged In!',
-      description: 'Welcome back! (Simulation)',
+      description: 'Welcome back! Redirecting you now... (Simulation)',
     });
-    form.reset();
+    router.push('/profile');
   }
 
   return (
