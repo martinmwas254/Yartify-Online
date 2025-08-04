@@ -25,7 +25,6 @@ export function Header() {
   const navItems = [
     { href: '/', label: 'Shop' },
     { href: '/suggest', label: 'AI Suggester', icon: Bot },
-    { href: '/admin/add-product', label: 'Add Product', icon: PlusCircle },
   ];
 
   return (
